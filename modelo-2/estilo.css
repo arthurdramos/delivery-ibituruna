@@ -1,0 +1,71 @@
+:root{--queijo:#ffc629;--tomate:#d3170f;--tinta:#1b1410;--sub:#5f5752;--linha:#e3dfdb;--claro:#f5f4f2}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.5 'Bricolage Grotesque',Arial,sans-serif}
+h1,h2,p,ul,fieldset{margin:0;padding:0;border:0;min-width:0}ul{list-style:none}img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.wrap{max-width:1280px;margin:auto;padding-inline:clamp(18px,3vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:0;border-radius:14px;background:var(--tomate);color:#fff;font-weight:700;font-size:1.08rem;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--tinta)}.largo{width:100%}
+/* capa */
+.capa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--queijo)}
+.capa-texto{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px clamp(20px,4vw,64px)}
+.capa h1{width:min(100%,500px)}.capa h1 img{width:100%;height:auto}.capa p{max-width:24ch;margin:28px 0 24px;font-size:1.3rem;line-height:1.35;font-weight:500}
+.capa .btn{background:var(--tinta)}.capa .btn:hover{background:var(--tomate)}
+.capa-foto{width:100%;height:min(74vh,600px);object-fit:cover}
+/* categorias */
+.cats{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha)}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:11px;scrollbar-width:none}
+.cats a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--claro);font-weight:600;text-decoration:none;transition:background .2s}.cats a:hover{background:var(--queijo)}
+/* cardápio */
+.grade{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:clamp(28px,4vw,56px);align-items:start}
+.cat{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;font-weight:800;font-stretch:85%;letter-spacing:-.02em;margin:52px 0 20px}
+.cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:10px}
+.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.card strong{display:block;font-size:1.18rem;line-height:1.2;font-weight:700}.desc{display:block;margin-top:5px;color:var(--sub);font-size:.98rem;line-height:1.42}
+.preco{font-weight:700;font-size:1.15rem;white-space:nowrap}
+.mais{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--queijo);font-size:1.6rem;line-height:1;font-weight:500;transition:background .2s,color .2s}.card:hover .mais{background:var(--tomate);color:#fff}
+.preco{display:flex;align-items:center;gap:16px}
+.cartoes .card{display:flex;flex-direction:column;background:var(--claro);border-radius:20px;overflow:hidden}
+.cartoes img{width:100%;aspect-ratio:1/.92;object-fit:cover}.cartoes .txt{display:flex;flex-direction:column;flex:1;padding:18px}.cartoes .preco{justify-content:space-between;margin-top:auto;padding-top:14px}
+.linhas .txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:18px 0;border-bottom:1px solid var(--linha)}
+.linhas strong:last-of-type:has(+.preco){grid-row:1/span 2;align-self:center}.linhas .preco{grid-column:2;grid-row:1/span 2;align-self:center}.linhas .desc{max-width:60ch}
+.faixa{width:100%;height:clamp(180px,22vw,270px);object-fit:cover;object-position:50% 45%;border-radius:20px;margin-bottom:8px}
+/* pedido ao lado, no computador */
+.lateral{position:sticky;top:92px;margin-top:52px;padding:24px;border-radius:20px;background:var(--claro);max-height:calc(100vh - 112px);overflow:auto}
+.lateral h2,.topo h2{font-size:1.55rem;line-height:1.15;font-weight:800;font-stretch:88%;letter-spacing:-.01em}#vazio{margin-top:8px;color:var(--sub)}.lateral .btn{margin-top:18px}
+.barra{display:none}
+@media(max-width:1000px){.grade{grid-template-columns:minmax(0,1fr)}.lateral{display:none}.tem-pedido{padding-bottom:92px}
+.barra{position:fixed;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 28px));min-height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;border:0;border-radius:16px;background:var(--tomate);color:#fff;font-weight:700;font-size:1.08rem;box-shadow:0 6px 22px #1b141055}}
+@media(max-width:760px){.capa{grid-template-columns:minmax(0,1fr)}.capa-texto{padding-block:28px 30px}.capa h1{width:min(80vw,350px)}.capa p{margin:18px 0;font-size:1.18rem}.capa-foto{height:300px}
+.cartoes{grid-template-columns:minmax(0,1fr)}.cartoes img{aspect-ratio:16/10}.cat{margin-top:40px}}
+/* janelas */
+dialog{width:min(540px,100%);max-height:92dvh;margin:auto;padding:0;border:0;border-radius:22px;background:#fff;color:var(--tinta);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1b1410b3}dialog form{padding:24px}
+@media(max-width:560px){dialog{max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}}
+.topo{display:flex;justify-content:space-between;gap:12px}.topo h2{padding-top:7px}
+.fechar{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--claro);font-size:1.6rem;line-height:1}
+fieldset{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}legend{font-weight:700;margin-bottom:8px;padding:0}
+.ops{display:block}.ops label{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--linha);cursor:pointer}.ops label b{margin-left:auto;font-weight:600}
+input[type=radio],input[type=checkbox]{width:21px;height:21px;accent-color:var(--tomate);margin:0}
+.campo{display:block;margin-top:20px;font-weight:700}.campo input,.campo textarea{display:block;width:100%;margin-top:8px;min-height:52px;padding:12px 14px;background:#fff;border:1.5px solid #8d847e;border-radius:12px;font-weight:400;resize:vertical}
+::placeholder{color:#6f6660;opacity:1}
+.pilula{position:relative;flex:1}.pilula input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pilula span{display:grid;place-items:center;min-height:52px;padding:4px 8px;border:1.5px solid #8d847e;border-radius:12px;font-weight:600;text-align:center}
+.pilula input:checked+span{background:var(--queijo);border-color:var(--tinta)}.pilula input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
+.pe{display:flex;gap:12px;margin-top:24px}.pe .btn{flex:1;padding-inline:10px}
+.qtd{flex:none;display:flex;align-items:center;border:1.5px solid #8d847e;border-radius:14px;background:#fff}.qtd button{width:44px;height:48px;border:0;background:none;font-size:1.4rem}.qtd output,.qtd span{min-width:22px;text-align:center;font-weight:700}
+.lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--linha)}.lista strong,.lista small,.lista b{display:block;line-height:1.35}.lista small{color:var(--sub);font-size:.93rem;overflow-wrap:anywhere}
+.lateral .lista .qtd button{width:36px;height:42px}
+.total{display:flex;justify-content:space-between;margin-top:16px;font-size:1.2rem;font-weight:700}.nota{margin-top:8px;color:var(--sub);font-size:.98rem}#form-pedido>.btn{margin-top:26px}
+footer{margin-top:80px;padding:44px 20px 32px;background:var(--tinta);text-align:center;color:#d6cfca}footer :focus-visible{outline-color:#fff}
+.redes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;margin-bottom:14px}.redes a{color:#fff;font-weight:600}
+.cred{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:26px;font-size:.95rem}
+.por{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 8px}
+/* crédito: logo da Acenou, as cores se invertem ao passar o mouse */
+.acenou{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:800 1.2rem/1.15 Poppins,system-ui,sans-serif;color:#fff;text-decoration:none;transition:color .2s}
+.acenou b{font-weight:800;color:#ff6b3d;transition:color .2s}.acenou:hover,.acenou:focus-visible{color:#ff6b3d}.acenou:hover b,.acenou:focus-visible b{color:#fff}
+.mao{display:inline-block;transform-origin:70% 80%}
+@media(prefers-reduced-motion:no-preference){.mao{animation:acenar 2.4s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes acenar{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}

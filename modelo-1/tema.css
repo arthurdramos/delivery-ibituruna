@@ -1,0 +1,20 @@
+/* MODELO 1: limpo, estilo aplicativo de pedido */
+:root{--queijo:#fdecea;--tomate:#cf1a12;--tinta:#20201f;--sub:#62615f;--linha:#e6e6e4;--claro:#f6f6f5}
+body{font-family:Figtree,Arial,sans-serif;background:#f6f6f5}
+.topo-site{background:#fff}.topo-site .wrap{display:flex;align-items:center;gap:32px;padding-block:18px}
+.topo-site h1{flex:none;width:150px}.topo-site h1 img{width:100%;height:auto}.topo-site p{flex:1;color:var(--sub);border-left:1px solid var(--linha);padding-left:32px}.topo-site p strong{display:block;font-size:1.5rem;line-height:1.2;color:var(--tinta);font-weight:750}
+.topo-site nav{display:flex;gap:22px;font-weight:600}
+.cats .wrap{padding-block:0;gap:28px}.cats a{background:none;border-radius:0;padding:0;min-height:54px;border-bottom:3px solid transparent}.cats a:hover{background:none;border-color:var(--tomate);color:var(--tomate)}
+.cat{font-size:1.5rem;font-stretch:100%;font-weight:750;letter-spacing:-.01em;margin:36px 0 14px}.faixa{display:none}
+.cartoes,.linhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.cartoes .card,.linhas .card{display:flex;flex-direction:row-reverse;background:#fff;border:1px solid var(--linha);border-radius:12px;overflow:hidden;transition:border-color .2s}.card:hover{border-color:var(--tomate)!important}
+.cartoes .card:last-child:nth-child(odd),.linhas .card:last-child:nth-child(odd){grid-column:1/-1}
+.cartoes img{width:140px;aspect-ratio:auto;flex:none;align-self:stretch;height:auto;min-height:150px}
+.cartoes .txt,.linhas .txt{display:flex;flex-direction:column;flex:1;min-width:0;padding:16px;border:0}.card strong{font-size:1.06rem;font-weight:700;align-self:start!important}.desc{font-size:.93rem}
+.cartoes .preco,.linhas .preco{justify-content:space-between;align-self:stretch;margin-top:auto;padding-top:12px;font-size:1.05rem}
+.mais{width:36px;height:36px;border-radius:10px;color:var(--tomate);font-size:1.4rem}
+.lateral{background:#fff;border:1px solid var(--linha);border-radius:12px;margin-top:36px}.lateral h2,.topo h2{font-size:1.3rem;font-stretch:100%;font-weight:750}
+.btn,.barra{border-radius:10px}dialog{border-radius:16px}
+footer{background:#fff;color:var(--sub);border-top:1px solid var(--linha)}.redes a{color:var(--tinta)}
+.acenou{color:#1b2a41}.acenou:hover b,.acenou:focus-visible b{color:#1b2a41}
+@media(max-width:760px){.topo-site .wrap{gap:16px;padding-block:12px}.topo-site h1{width:104px}.topo-site p{padding-left:16px;font-size:.95rem;line-height:1.35}.topo-site p strong{font-size:1.15rem}.topo-site nav{display:none}.cartoes,.linhas{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}.cartoes img{width:122px}.cat{margin-top:28px}}

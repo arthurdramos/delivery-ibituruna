@@ -1,0 +1,18 @@
+/* MODELO 3: lanchonete de antigamente, com toldo e comanda */
+:root{--queijo:#d3170f;--tomate:#d3170f;--tinta:#25211f;--sub:#5e5753;--linha:#cfc8c0;--claro:#eef5f3}
+body{font-family:Nunito,Arial,sans-serif;background:#d5e8e3}
+.topo-site{text-align:center;padding-bottom:26px}.toldo{display:block;width:100%;height:80px;filter:drop-shadow(0 5px 0 #0002)}.topo-site h1{width:min(72vw,330px);margin:22px auto 10px}.topo-site h1 img{width:100%;height:auto}.topo-site p{font-weight:700;font-size:1.12rem}
+.cats{background:#25211f;border:0}.cats .wrap{justify-content:safe center;gap:4px 10px;padding-block:6px}.cats a{background:none;color:#fff;font:400 1.1rem 'Lilita One',Arial;letter-spacing:.02em;border-radius:8px}.cats a:hover{background:#d3170f}
+main{background:#fff;border-radius:0 0 10px 10px;padding:0 clamp(18px,3vw,44px) 40px;border-top:22px solid;border-image:repeating-conic-gradient(#d3170f 0 25%,#fff 0 50%) 0 0/22px 22px 1;position:relative}
+main{border:0;padding-top:22px;background:repeating-conic-gradient(#d3170f 0 25%,#fff 0 50%) 0 0/22px 22px repeat-x,#fff;background-size:22px 22px}
+.grade{padding-top:36px}
+.cat{font:400 clamp(2.1rem,4vw,2.9rem)/1 'Lilita One',Arial;letter-spacing:.01em;color:#d3170f;text-align:center;margin:44px 0 10px}.faixa{display:none}
+.cartoes{display:block;margin:0}.cartoes .card{display:flex;flex-direction:row;align-items:center;gap:20px;background:none;border-radius:0;border-bottom:2px dashed var(--linha);padding:18px 0;overflow:visible}
+.cartoes img{width:124px;height:124px;aspect-ratio:1;border-radius:50%;flex:none;border:5px solid #fff;box-shadow:0 0 0 3px #d3170f;margin-left:3px}
+.cartoes .txt,.linhas .txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;flex:1;padding:0;border:0}.linhas .txt{padding:16px 0;border-bottom:2px dashed var(--linha)}.linhas .card:last-child .txt{border:0}
+.cartoes .preco{grid-column:2;grid-row:1/span 2;align-self:center;padding:0;margin:0}.card strong{font:400 1.32rem/1.15 'Lilita One',Arial;letter-spacing:.01em}.preco{font:400 1.32rem 'Lilita One',Arial}.mais{color:#fff}.card:hover .mais{background:#25211f}
+.lateral{background:#fff;border-radius:0;margin-top:0;padding:26px 24px 34px;top:80px;--m:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--m);mask:var(--m)}
+.lateral h2{font:400 1.7rem 'Lilita One',Arial;text-align:center;padding-bottom:12px;border-bottom:2px dashed var(--linha)}#vazio{text-align:center;margin-top:16px}.lateral .lista li{border-bottom-style:dashed}
+.topo h2{font:400 1.8rem/1.1 'Lilita One',Arial}.btn,.barra{border-radius:8px;font-family:'Lilita One',Arial;font-weight:400;font-size:1.2rem;letter-spacing:.02em}dialog{border-radius:12px}.pilula input:checked+span{color:#fff;border-color:#d3170f}
+footer{background:#25211f}
+@media(max-width:760px){.toldo{height:56px}.topo-site h1{width:min(66vw,260px);margin-top:16px}.cats .wrap{justify-content:flex-start}.grade{padding:20px 12px 0}main{padding-inline:16px}.cartoes .card{gap:14px;padding:16px 0}.cartoes img{width:92px;height:92px}.cartoes .txt{grid-template-columns:minmax(0,1fr)}.cartoes .preco{grid-column:1;grid-row:auto;align-self:start;justify-content:space-between;width:100%;padding-top:8px}}
