@@ -2,6 +2,17 @@ const WHATSAPP = '5533997092035', CHAVE = 'delivery-ibituruna';
 const $ = id => document.getElementById(id);
 const rs = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const cria = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// Aberto ou fechado, sempre no horário de Brasília
+const NOMES = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function estado(data = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:'America/Sao_Paulo', weekday:'short', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(data).map(x => [x.type, x.value]));
+  const dia = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), hora = +p.hour % 24 + p.minute / 60, h = HORAS[dia];
+  if (h && hora >= h[0] && hora < h[1]) return {aberto: true, texto: `Aberto agora, até as ${h[1]}h`};
+  for (let i = 0; i < 8; i++) { const d = (dia + i) % 7, x = HORAS[d]; if (x && (i || hora < x[0])) return {aberto: false, texto: `Fechado agora, abre ${i === 0 ? 'hoje' : i === 1 ? 'amanhã' : NOMES[d]} às ${x[0]}h`}; }
+}
+function pintarEstado() { const e = estado(); $('status').textContent = e.texto; $('status').classList.toggle('aberto', e.aberto); $('aviso-fechado').hidden = e.aberto; $('aviso-fechado').textContent = e.texto + '. Você pode enviar o pedido, mas ele só será respondido quando abrir.'; }
+pintarEstado(); setInterval(pintarEstado, 60000);
+$('horarios').replaceChildren(...[1,2,3,4,5,6,0].map(d => { const l = cria('li'); l.append(cria('span', '', NOMES[d]), cria('span', '', HORAS[d] ? `${HORAS[d][0]}h às ${HORAS[d][1]}h` : 'fechado')); return l; }));
 const todos = CARDAPIO.flatMap(c => c.itens.map(i => ({adicionais: c.adicionais || [], escolha: c.escolha, ...i})));
 let atual, qtd = 1, cesta = [];
 
@@ -67,12 +78,12 @@ document.querySelectorAll('.fechar').forEach(b => b.onclick = () => b.closest('d
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 const f = $('form-pedido');
-const campos = () => { const ent = f.modo.value === 'Entrega'; $('campo-end').hidden = $('nota-entrega').hidden = !ent; f.endereco.required = ent; $('campo-troco').hidden = f.pag.value !== 'Dinheiro'; };
+const campos = () => { const ent = f.modo.value === 'Entrega'; $('campo-end').hidden = $('nota-entrega').hidden = !ent; $('nota-retirada').hidden = ent; f.endereco.required = ent; $('campo-troco').hidden = f.pag.value !== 'Dinheiro'; };
 f.addEventListener('change', campos); campos();
 function mensagem() {
   const ent = f.modo.value === 'Entrega', troco = f.pag.value === 'Dinheiro' && f.troco.value.trim();
   return ['*Pedido pelo site: Delivery Ibituruna*', '', ...cesta.flatMap(l => [`*${l.qtd}x ${l.nome}* (${rs(preco(l) * l.qtd)})`, ...detalhe(l).map(d => '   ' + d)]), '',
-    `*Total dos itens: ${rs(total())}*` + (ent ? ' (sem a taxa de entrega)' : ''), '', 'Nome: ' + f.nome.value.trim(), ent ? 'Entrega: ' + f.endereco.value.trim() : 'Vou retirar no local',
+    `*Total: ${rs(total())}*` + (ent ? ' (entrega sem taxa)' : ''), '', 'Nome: ' + f.nome.value.trim(), ent ? 'Entrega: ' + f.endereco.value.trim() : 'Vou retirar no local',
     'Pagamento: ' + f.pag.value + (troco ? ` (troco para ${troco})` : '')].join('\n');
 }
 f.onsubmit = e => { e.preventDefault(); const u = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensagem()); if (!window.open(u, '_blank')) location.href = u; };

@@ -12,16 +12,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&text=Acenou&display=swap">
-<link rel="stylesheet" href="estilo.css?v=3-myat6jxd"><link rel="stylesheet" href="tema.css?v=3-myat6jxd">
+<link rel="stylesheet" href="estilo.css?v=3-myaxdxop"><link rel="stylesheet" href="tema.css?v=3-myaxdxop">
 </head>
 <body>
 <header class="topo-site"><svg class="toldo" viewBox="0 0 2000 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="#d3170f" d="M0 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M50 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M100 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M150 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M200 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M250 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M300 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M350 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M400 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M450 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M500 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M550 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M600 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M650 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M700 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M750 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M800 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M850 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M900 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M950 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1000 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1050 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1100 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1150 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1200 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1250 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1300 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1350 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1400 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1450 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1500 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1550 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1600 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1650 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1700 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1750 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1800 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1850 0h50v52a25 25 0 0 1-50 0z"/><path fill="#d3170f" d="M1900 0h50v52a25 25 0 0 1-50 0z"/><path fill="#fff" d="M1950 0h50v52a25 25 0 0 1-50 0z"/></svg><h1><img src="img/logo.svg?v=2" width="666" height="402" alt="Delivery Ibituruna, hambúrguer artesanal"></h1><p>Escolha, monte e peça pelo WhatsApp</p></header>
 <nav class="cats" aria-label="Cardápio"><div class="wrap"><a href="#hamburgueres">Hambúrgueres</a><a href="#linguica">Pães com linguiça</a><a href="#simples">Opções simples</a><a href="#porcao">Porção</a></div></nav>
+<p class="wrap status" id="status"></p>
 <div class="wrap grade">
 <main id="cardapio"><noscript><p>Peça pelo WhatsApp: (33) 99709-2035.</p></noscript></main>
-<aside class="lateral" aria-label="Seu pedido"><h2>Seu pedido</h2><p id="vazio">Toque em um lanche para começar.</p><div id="resumo" hidden><ul class="lista"></ul><p class="total"><span>Total dos itens</span><b class="v-total"></b></p><button class="btn largo" type="button" data-pedido>Continuar</button></div></aside>
+<aside class="lateral" aria-label="Seu pedido"><h2>Seu pedido</h2><p id="vazio">Toque em um lanche para começar.</p><div id="resumo" hidden><ul class="lista"></ul><p class="total"><span>Total</span><b class="v-total"></b></p><button class="btn largo" type="button" data-pedido>Continuar</button></div></aside>
 </div>
 <footer>
+  <h2>Horários</h2><ul id="horarios"></ul>
+  <p class="fim">Em dias de chuva forte e feriados o horário pode mudar. Na dúvida, chame no WhatsApp.</p>
+  <p class="fim"><a href="https://maps.google.com/maps?cid=4284963056245111266" target="_blank" rel="noopener">Na esquina da estrada principal, Ibituruna, Governador Valadares (MG)</a></p>
   <p class="redes"><a href="https://wa.me/5533997092035" target="_blank" rel="noopener">WhatsApp (33) 99709-2035</a><a href="https://www.instagram.com/deliveryibituruna/" target="_blank" rel="noopener">@deliveryibituruna</a></p>
   <p>Vai passar na serra? Conheça também o <a href="https://emporioibituruna.com.br" target="_blank" rel="noopener">Empório Ibituruna</a>.</p>
   <p class="cred"><span>© Delivery Ibituruna</span><span class="por">Site feito por <a class="acenou" href="https://acenou.com.br" target="_blank" rel="noopener" aria-label="Acenou"><span class="mao" aria-hidden="true">👋</span><span>Acen<b>ou</b></span></a></span></p>
@@ -38,16 +42,18 @@
 <dialog id="pedido" aria-labelledby="pedido-tit"><form id="form-pedido">
   <div class="topo"><h2 id="pedido-tit">Seu pedido</h2><button type="button" class="fechar" aria-label="Fechar">×</button></div>
   <ul class="lista"></ul>
-  <p class="total"><span>Total dos itens</span><b class="v-total"></b></p>
-  <p class="nota" id="nota-entrega">A taxa de entrega é confirmada pelo WhatsApp.</p>
+  <p class="total"><span>Total</span><b class="v-total"></b></p>
+  <p class="nota" id="nota-entrega">Entrega sem taxa.</p>
+  <p class="nota" id="nota-retirada" hidden>Retirada: <a href="https://maps.google.com/maps?cid=4284963056245111266" target="_blank" rel="noopener">Na esquina da estrada principal, Ibituruna, Governador Valadares (MG)</a>.</p>
   <label class="campo">Seu nome<input name="nome" autocomplete="name" maxlength="80" required></label>
   <fieldset><legend>Como quer receber?</legend><label class="pilula"><input type="radio" name="modo" value="Entrega" checked><span>Entrega</span></label><label class="pilula"><input type="radio" name="modo" value="Retirada"><span>Vou retirar</span></label></fieldset>
   <label class="campo" id="campo-end">Endereço e ponto de referência<textarea name="endereco" rows="2" autocomplete="street-address" maxlength="300" required></textarea></label>
   <fieldset><legend>Pagamento</legend><label class="pilula"><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label><label class="pilula"><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label><label class="pilula"><input type="radio" name="pag" value="Dinheiro"><span>Dinheiro</span></label></fieldset>
   <label class="campo" id="campo-troco" hidden>Troco para quanto? (opcional)<input name="troco" inputmode="decimal" maxlength="20"></label>
+  <p class="fechado" id="aviso-fechado" hidden></p>
   <button class="btn largo">Enviar pelo WhatsApp</button>
   <p class="nota">O WhatsApp abre com o pedido escrito. É só tocar em enviar e aguardar a confirmação.</p>
 </form></dialog>
-<script src="cardapio.js?v=3-myat6jxd"></script><script src="pedido.js?v=3-myat6jxd"></script>
+<script src="cardapio.js?v=3-myaxdxop"></script><script src="pedido.js?v=3-myaxdxop"></script>
 </body>
 </html>

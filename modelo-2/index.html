@@ -12,16 +12,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&text=Acenou&display=swap">
-<link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="estilo.css?v=3"><link rel="stylesheet" href="tema.css?v=3">
 </head>
 <body>
 <header class="topo-site"><svg class="serra" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1600" height="520" fill="#ffd9b0"/><circle cx="800" cy="330" r="250" fill="#ffe9cf"/><path fill="#f0986f" d="M0 330 140 270 260 310 420 215 540 290 700 350 900 360 1060 300 1180 330 1330 190 1450 270 1600 230V520H0Z"/><path fill="#c4525a" d="M0 390 130 350 300 395 470 340 640 410 820 425 1010 395 1160 350 1290 300 1370 330 1600 330V520H0Z"/><path fill="#74325f" d="M0 440 220 405 420 450 700 465 940 450 1190 405 1400 440 1600 400V520H0Z"/><path fill="#2a1a3e" d="M0 490 300 465 640 500 980 488 1300 465 1600 485V520H0Z"/><g transform="translate(250 130) scale(1)"><path fill="#d3170f" d="M-60 0C-40-34 40-34 60 0 40-14-40-14-60 0Z"/><path stroke="#2a1a3e" stroke-width="1.5" fill="none" d="M-50-4 0 52 50-4M-20-11 0 52 20-11"/><path fill="#2a1a3e" d="M-6 50h12l3 16H-9z"/><circle cx="0" cy="46" r="6" fill="#2a1a3e"/></g><g transform="translate(1340 95) scale(0.75)"><path fill="#e8743b" d="M-60 0C-40-34 40-34 60 0 40-14-40-14-60 0Z"/><path stroke="#2a1a3e" stroke-width="1.5" fill="none" d="M-50-4 0 52 50-4M-20-11 0 52 20-11"/><path fill="#2a1a3e" d="M-6 50h12l3 16H-9z"/><circle cx="0" cy="46" r="6" fill="#2a1a3e"/></g><g transform="translate(1130 200) scale(0.45)"><path fill="#74325f" d="M-60 0C-40-34 40-34 60 0 40-14-40-14-60 0Z"/><path stroke="#2a1a3e" stroke-width="1.5" fill="none" d="M-50-4 0 52 50-4M-20-11 0 52 20-11"/><path fill="#2a1a3e" d="M-6 50h12l3 16H-9z"/><circle cx="0" cy="46" r="6" fill="#2a1a3e"/></g></svg><h1><img src="img/logo.svg?v=2" width="666" height="402" alt="Delivery Ibituruna, hambúrguer artesanal"></h1></header>
 <nav class="cats" aria-label="Cardápio"><div class="wrap"><a href="#hamburgueres">Hambúrgueres</a><a href="#linguica">Pães com linguiça</a><a href="#simples">Opções simples</a><a href="#porcao">Porção</a></div></nav>
+<p class="wrap status" id="status"></p>
 <div class="wrap grade">
 <main id="cardapio"><noscript><p>Peça pelo WhatsApp: (33) 99709-2035.</p></noscript></main>
-<aside class="lateral" aria-label="Seu pedido"><h2>Seu pedido</h2><p id="vazio">Toque em um lanche para começar.</p><div id="resumo" hidden><ul class="lista"></ul><p class="total"><span>Total dos itens</span><b class="v-total"></b></p><button class="btn largo" type="button" data-pedido>Continuar</button></div></aside>
+<aside class="lateral" aria-label="Seu pedido"><h2>Seu pedido</h2><p id="vazio">Toque em um lanche para começar.</p><div id="resumo" hidden><ul class="lista"></ul><p class="total"><span>Total</span><b class="v-total"></b></p><button class="btn largo" type="button" data-pedido>Continuar</button></div></aside>
 </div>
 <footer>
+  <h2>Horários</h2><ul id="horarios"></ul>
+  <p class="fim">Em dias de chuva forte e feriados o horário pode mudar. Na dúvida, chame no WhatsApp.</p>
+  <p class="fim"><a href="https://maps.google.com/maps?cid=4284963056245111266" target="_blank" rel="noopener">Na esquina da estrada principal, Ibituruna, Governador Valadares (MG)</a></p>
   <p class="redes"><a href="https://wa.me/5533997092035" target="_blank" rel="noopener">WhatsApp (33) 99709-2035</a><a href="https://www.instagram.com/deliveryibituruna/" target="_blank" rel="noopener">@deliveryibituruna</a></p>
   <p>Vai passar na serra? Conheça também o <a href="https://emporioibituruna.com.br" target="_blank" rel="noopener">Empório Ibituruna</a>.</p>
   <p class="cred"><span>© Delivery Ibituruna</span><span class="por">Site feito por <a class="acenou" href="https://acenou.com.br" target="_blank" rel="noopener" aria-label="Acenou"><span class="mao" aria-hidden="true">👋</span><span>Acen<b>ou</b></span></a></span></p>
@@ -38,16 +42,18 @@
 <dialog id="pedido" aria-labelledby="pedido-tit"><form id="form-pedido">
   <div class="topo"><h2 id="pedido-tit">Seu pedido</h2><button type="button" class="fechar" aria-label="Fechar">×</button></div>
   <ul class="lista"></ul>
-  <p class="total"><span>Total dos itens</span><b class="v-total"></b></p>
-  <p class="nota" id="nota-entrega">A taxa de entrega é confirmada pelo WhatsApp.</p>
+  <p class="total"><span>Total</span><b class="v-total"></b></p>
+  <p class="nota" id="nota-entrega">Entrega sem taxa.</p>
+  <p class="nota" id="nota-retirada" hidden>Retirada: <a href="https://maps.google.com/maps?cid=4284963056245111266" target="_blank" rel="noopener">Na esquina da estrada principal, Ibituruna, Governador Valadares (MG)</a>.</p>
   <label class="campo">Seu nome<input name="nome" autocomplete="name" maxlength="80" required></label>
   <fieldset><legend>Como quer receber?</legend><label class="pilula"><input type="radio" name="modo" value="Entrega" checked><span>Entrega</span></label><label class="pilula"><input type="radio" name="modo" value="Retirada"><span>Vou retirar</span></label></fieldset>
   <label class="campo" id="campo-end">Endereço e ponto de referência<textarea name="endereco" rows="2" autocomplete="street-address" maxlength="300" required></textarea></label>
   <fieldset><legend>Pagamento</legend><label class="pilula"><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label><label class="pilula"><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label><label class="pilula"><input type="radio" name="pag" value="Dinheiro"><span>Dinheiro</span></label></fieldset>
   <label class="campo" id="campo-troco" hidden>Troco para quanto? (opcional)<input name="troco" inputmode="decimal" maxlength="20"></label>
+  <p class="fechado" id="aviso-fechado" hidden></p>
   <button class="btn largo">Enviar pelo WhatsApp</button>
   <p class="nota">O WhatsApp abre com o pedido escrito. É só tocar em enviar e aguardar a confirmação.</p>
 </form></dialog>
-<script src="cardapio.js"></script><script src="pedido.js"></script>
+<script src="cardapio.js?v=3"></script><script src="pedido.js?v=3"></script>
 </body>
 </html>
