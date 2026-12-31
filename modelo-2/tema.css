@@ -11,4 +11,5 @@ body{font-family:'Baloo 2',Arial,sans-serif;background:#2a1a3e;color:#fff;line-h
 .btn{border-radius:99px;font-size:1.15rem}.barra{background:#ff9d42!important;color:#2a1a3e!important;border-radius:99px!important}
 dialog{background:#fff3e4;--sub:#6b5a7b;--linha:#e6d3bd;--claro:#fbe0c2}dialog :focus-visible,.lateral :focus-visible{outline-color:#2a1a3e}
 footer{background:#1f122f}
+@media(min-width:761px){.cartoes:has(.card:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.cartoes:has(.card:nth-child(4):last-child) img{aspect-ratio:16/10}}
 @media(max-width:760px){.topo-site{height:330px}.topo-site h1{padding-top:22px;width:min(72vw,300px)}.cats .wrap{justify-content:flex-start}.linhas{grid-template-columns:minmax(0,1fr);gap:10px}.cartoes img{aspect-ratio:16/9}}

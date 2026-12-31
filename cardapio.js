@@ -8,7 +8,7 @@ const CARDAPIO = [
   {id:'hamburgueres', nome:'Hambúrgueres', adicionais:ADIC_BURGER, itens:[
     {nome:'Ibituruna Smash', preco:29.9, foto:'smash.jpg', desc:'Pão brioche, blend artesanal 115\u00a0g, queijo mussarela, cheddar, salada e molho da casa.'},
     {nome:'Artesanal Bacon', preco:35, foto:'bacon.jpg', desc:'Pão brioche, blend artesanal 115\u00a0g, bacon defumado, queijo mussarela, cheddar, salada e molho da casa.'},
-    {nome:'Ibituruna Defumado', preco:39.9, desc:'Pão brioche, blend artesanal 130\u00a0g, bacon e lombinho defumados, queijo mussarela, cheddar, salada e molho da casa.'},
+    {nome:'Ibituruna Defumado', preco:39.9, foto:'defumado.jpg', desc:'Pão brioche, blend artesanal 130\u00a0g, bacon e lombinho defumados, queijo mussarela, cheddar, salada e molho da casa.'},
     {nome:'Ibituruna Premium', preco:45, foto:'premium.jpg', desc:'Pão brioche, blend artesanal 150\u00a0g, bacon e lombinho defumados, queijo mussarela, cheddar extra, salada, ovo e molho da casa.'},
     {nome:'Vegetariano / Vegan', preco:38, desc:'Pão brioche vegano, bife vegano, queijo vegano, molho pesto vegano e salada.'}]},
   {id:'linguica', nome:'Pães com linguiça', capa:['linguica.jpg','Linguiça com bacon assando no espeto'], adicionais:ADIC_PAO, escolha:SALADA, itens:[
