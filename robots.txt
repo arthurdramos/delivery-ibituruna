@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deliveryibituruna.com.br/sitemap.xml
